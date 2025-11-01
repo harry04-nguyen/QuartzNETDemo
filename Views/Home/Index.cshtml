@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+  <h1 class="display-4">Quartz.NET Demo</h1>
+    <p class="lead">Background Job Scheduling with SQL Server Persistence</p>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+   <div class="card h-100">
+    <div class="card-body text-center">
+     <i class="bi bi-calendar-check display-1 text-primary"></i>
+        <h5 class="card-title mt-3">Job Scheduling</h5>
+      <p class="card-text">Schedule jobs to run at specific times or intervals using Quartz.NET.</p>
+        <a asp-controller="Jobs" asp-action="Index" class="btn btn-primary">View Jobs</a>
+    </div>
+            </div>
+        </div>
+
+<div class="col-md-4 mb-4">
+  <div class="card h-100">
+    <div class="card-body text-center">
+    <i class="bi bi-database display-1 text-success"></i>
+    <h5 class="card-title mt-3">SQL Server Persistence</h5>
+    <p class="card-text">Jobs and triggers are persisted in SQL Server database.</p>
+       <a asp-controller="Jobs" asp-action="SchedulerInfo" class="btn btn-success">Scheduler Info</a>
+   </div>
+     </div>
+  </div>
+
+      <div class="col-md-4 mb-4">
+  <div class="card h-100">
+     <div class="card-body text-center">
+     <i class="bi bi-gear-fill display-1 text-info"></i>
+       <h5 class="card-title mt-3">Job Management</h5>
+     <p class="card-text">Trigger, pause, and resume jobs through the management interface.</p>
+    <a asp-controller="Jobs" asp-action="Index" class="btn btn-info">Manage Jobs</a>
+   </div>
+  </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+<div class="col-md-12">
+ <div class="card">
+    <div class="card-header bg-dark text-white">
+  <h5 class="mb-0">Configured Jobs</h5>
+         </div>
+    <div class="card-body">
+       <ul class="list-group list-group-flush">
+  <li class="list-group-item">
+     <strong>SampleJob</strong> - Runs every 30 seconds, demonstrates basic job functionality
+  </li>
+     <li class="list-group-item">
+    <strong>DataProcessingJob</strong> - Runs every minute, simulates data processing with batch operations
+     </li>
+        <li class="list-group-item">
+   <strong>HealthCheckJob</strong> - Runs every 2 minutes, performs system health checks
+  </li>
+   </ul>
+    </div>
+            </div>
+ </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+}

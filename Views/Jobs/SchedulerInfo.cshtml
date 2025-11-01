@@ -1,0 +1,106 @@
+@model QuartzNETDemo.Controllers.SchedulerInfo
+@{
+    ViewData["Title"] = "Scheduler Information";
+}
+
+<div class="container mt-4">
+  <h1 class="mb-4">
+        <i class="bi bi-gear-fill"></i> Scheduler Information
+    </h1>
+
+    <div class="row">
+  <div class="col-md-6">
+        <div class="card mb-4">
+       <div class="card-header bg-primary text-white">
+         <h5 class="mb-0">Scheduler Details</h5>
+      </div>
+      <div class="card-body">
+         <table class="table table-borderless">
+          <tr>
+        <td><strong>Scheduler Name:</strong></td>
+        <td>@Model.SchedulerName</td>
+  </tr>
+         <tr>
+         <td><strong>Instance ID:</strong></td>
+<td><code>@Model.SchedulerInstanceId</code></td>
+             </tr>
+      <tr>
+       <td><strong>Scheduler Type:</strong></td>
+               <td>@Model.SchedulerType</td>
+        </tr>
+             <tr>
+        <td><strong>Running Since:</strong></td>
+  <td>
+  @if (Model.RunningSince.HasValue)
+       {
+        @Model.RunningSince.Value.ToString("MM/dd/yyyy HH:mm:ss")
+  var uptime = DateTime.Now - Model.RunningSince.Value;
+    <br />
+    <small class="text-muted">Uptime: @uptime.Days days, @uptime.Hours hours, @uptime.Minutes minutes</small>
+       }
+             else
+          {
+  <em>Not started</em>
+      }
+            </td>
+      </tr>
+    </table>
+       </div>
+     </div>
+        </div>
+
+        <div class="col-md-6">
+  <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+    <h5 class="mb-0">Status</h5>
+     </div>
+             <div class="card-body">
+               <div class="mb-3">
+<h6>Scheduler State</h6>
+             @if (Model.IsStarted && !Model.IsShutdown)
+      {
+    <span class="badge bg-success fs-5">
+   <i class="bi bi-check-circle-fill"></i> Running
+</span>
+ }
+                else if (Model.IsShutdown)
+        {
+             <span class="badge bg-danger fs-5">
+    <i class="bi bi-x-circle-fill"></i> Shutdown
+                 </span>
+          }
+        else
+         {
+    <span class="badge bg-warning fs-5">
+      <i class="bi bi-exclamation-triangle-fill"></i> Stopped
+        </span>
+    }
+       </div>
+
+   <div class="mb-3">
+       <h6>Jobs Executed</h6>
+        <div class="display-6 text-primary">
+     @Model.JobsExecuted
+   </div>
+      </div>
+      </div>
+            </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header bg-info text-white">
+    <h5 class="mb-0">Quick Actions</h5>
+</div>
+        <div class="card-body">
+     <div class="d-grid gap-2 d-md-flex">
+     <a asp-action="Index" class="btn btn-primary">
+   <i class="bi bi-list-ul"></i> View All Jobs
+                </a>
+  <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+  <i class="bi bi-house-fill"></i> Home
+       </a>
+      </div>
+        </div>
+    </div>
+</div>
